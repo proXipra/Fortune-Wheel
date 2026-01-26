@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0ac444c67bd503c4f8faa7cb4385a26f, type: 3}
+  m_Name: GameSettings
+  m_EditorClassIdentifier: 
+  safeZoneInterval: 5
+  superZoneInterval: 30
+  startingZone: 1
+  spinDuration: 4
+  minSpinRotations: 3
+  maxSpinRotations: 7
+  enableContinueSystem: 1
+  continuePrice: 100
+  resultDisplayDuration: 2
+  zoneTransitionDuration: 0.5
+  musicEnabled: 1
+  sfxEnabled: 1
+  masterVolume: 1

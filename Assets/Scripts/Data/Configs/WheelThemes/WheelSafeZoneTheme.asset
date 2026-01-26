@@ -1,0 +1,16 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 189a0e25fddb1dd4b9c0a47b9e09cfef, type: 3}
+  m_Name: WheelSafeZoneTheme
+  m_EditorClassIdentifier: 
+  wheelSpinnerSprite: {fileID: 21300000, guid: 8632f37977b50854db16412af78090bf, type: 3}
+  indicatorSprite: {fileID: 21300000, guid: 66976e97112b449478aa633af03ff67b, type: 3}
