@@ -1,6 +1,5 @@
 using UnityEngine;
 
-
 public static class WheelConstants
 {
     public const int SLICE_COUNT = 8;
@@ -38,9 +37,6 @@ public static class WheelConstants
         return Mathf.Clamp(sliceIndex, 0, SLICE_COUNT - 1);
     }
 
-    /// <summary>
-    /// Açýyý 0-360 arasýna normalize eder
-    /// </summary>
     public static float NormalizeAngle(float angle)
     {
         angle = angle % FULL_ROTATION;

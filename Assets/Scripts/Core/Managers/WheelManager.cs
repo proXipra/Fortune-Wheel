@@ -1,24 +1,16 @@
 using UnityEngine;
 using System;
 
-
-/// <summary>
-/// Wheel iþlemlerini yöneten manager
-/// SOLID: Single Responsibility - Sadece wheel state ve koordinasyonunu yönetir
-/// Gerçek spin iþlemi WheelController'da yapýlýr
-/// </summary>
 public class WheelManager : MonoBehaviour
 {
     [Header("References")]
     [SerializeField] private WheelController wheelController;
     [SerializeField] private WheelConfigurationSO wheelConfig;
 
-    // Events
     public event Action OnSpinStarted;
-    public event Action<SliceData, int> OnSpinCompleted; // SliceData ve slice index
+    public event Action<SliceData, int> OnSpinCompleted;
     public event Action OnBombHit;
 
-    // Private fields
     private WheelState currentState = WheelState.Idle;
     private ZoneDataSO currentZoneData;
 
@@ -38,7 +30,6 @@ public class WheelManager : MonoBehaviour
             return;
         }
 
-        // WheelController event'lerini dinle
         wheelController.OnSpinComplete += HandleSpinComplete;
 
         Debug.Log("WheelManager initialized");
@@ -54,9 +45,6 @@ public class WheelManager : MonoBehaviour
     #endregion
 
     #region Wheel Operations
-    /// <summary>
-    /// Mevcut zone için wheel'i ayarlar
-    /// </summary>
     public void SetupWheel(ZoneDataSO zoneData)
     {
         if (zoneData == null)
@@ -67,15 +55,11 @@ public class WheelManager : MonoBehaviour
 
         currentZoneData = zoneData;
 
-        // WheelController'a zone data'yý gönder
         wheelController.SetupWheel(zoneData, wheelConfig);
 
         Debug.Log($"Wheel setup for Zone {zoneData.zoneNumber} ({zoneData.zoneType})");
     }
 
-    /// <summary>
-    /// Wheel'i döndürür
-    /// </summary>
     public void SpinWheel()
     {
         if (!CanSpin)
@@ -93,20 +77,15 @@ public class WheelManager : MonoBehaviour
         currentState = WheelState.Spinning;
         OnSpinStarted?.Invoke();
 
-        // WheelController'a spin komutunu gönder
         wheelController.Spin();
 
         Debug.Log("Spin started");
     }
 
-    /// <summary>
-    /// Spin tamamlandýðýnda çaðrýlýr
-    /// </summary>
     private void HandleSpinComplete(int sliceIndex)
     {
         currentState = WheelState.Stopped;
 
-        // Slice data'yý al
         if (sliceIndex < 0 || sliceIndex >= currentZoneData.Slices.Count)
         {
             Debug.LogError($"Invalid slice index: {sliceIndex}");
@@ -115,10 +94,8 @@ public class WheelManager : MonoBehaviour
 
         SliceData resultSlice = currentZoneData.Slices[sliceIndex];
 
-        // Event'leri fýrlat
         OnSpinCompleted?.Invoke(resultSlice, sliceIndex);
 
-        // Bomba kontrolü
         if (resultSlice.isBomb)
         {
             OnBombHit?.Invoke();
@@ -129,7 +106,6 @@ public class WheelManager : MonoBehaviour
             Debug.Log($"Reward won: {resultSlice.reward?.rewardName ?? "Unknown"}");
         }
 
-        // State'i idle'a döndür (animasyon bittiðinde)
         Invoke(nameof(ResetToIdle), 0.5f);
     }
 
@@ -140,17 +116,11 @@ public class WheelManager : MonoBehaviour
     #endregion
 
     #region Public Queries
-    /// <summary>
-    /// Mevcut zone data'yý döndürür
-    /// </summary>
     public ZoneDataSO GetCurrentZoneData()
     {
         return currentZoneData;
     }
 
-    /// <summary>
-    /// Wheel spinning mi kontrol eder
-    /// </summary>
     public bool IsSpinning()
     {
         return currentState == WheelState.Spinning;

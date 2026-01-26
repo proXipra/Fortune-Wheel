@@ -1,8 +1,5 @@
 using UnityEngine;
 
-/// <summary>
-/// Wheel animasyon ve davranýþ ayarlarý
-/// </summary>
 [CreateAssetMenu(fileName = "WheelConfig", menuName = "Wheel Of Fortune/Wheel Configuration")]
 public class WheelConfigurationSO : ScriptableObject
 {

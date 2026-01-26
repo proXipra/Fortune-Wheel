@@ -2,10 +2,6 @@ using UnityEngine;
 using System.Collections.Generic;
 using Unity.Collections;
 
-/// <summary>
-/// Zone verilerini tutan ScriptableObject
-/// Her zone için çark konfigürasyonu belirlenir
-/// </summary>
 [CreateAssetMenu(fileName = "New Zone", menuName = "Wheel Of Fortune/Zone Data")]
 public class ZoneDataSO : ScriptableObject
 {
@@ -31,9 +27,6 @@ public class ZoneDataSO : ScriptableObject
 
     public List<SliceData> Slices => slices;
 
-    /// <summary>
-    /// Zone tipini zone numarasýna göre hesaplar
-    /// </summary>
     public void CalculateZoneType()
     {
         if (zoneNumber % 30 == 0)
@@ -44,9 +37,6 @@ public class ZoneDataSO : ScriptableObject
             zoneType = ZoneType.Normal;
     }
 
-    /// <summary>
-    /// Bomba içerip içermediðini kontrol eder
-    /// </summary>
     public bool HasBomb()
     {
         return zoneType == ZoneType.Normal;
@@ -56,14 +46,12 @@ public class ZoneDataSO : ScriptableObject
     {
         CalculateZoneType();
 
-        // Slice sayýsýný 8 ile sýnýrla
         if (slices.Count > 8)
         {
             slices.RemoveRange(8, slices.Count - 8);
             Debug.LogWarning($"Zone {zoneNumber}: Slice count limited to 8!");
         }
 
-        // Slice sayýsýný 8'e tamamla
         while (slices.Count < 8)
         {
             slices.Add(new SliceData());
@@ -71,10 +59,6 @@ public class ZoneDataSO : ScriptableObject
     }
 }
 
-/// <summary>
-/// Tek bir wheel slice verisi
-/// 8 slice sabit olduðu için açý hesaplamasý gerekmez
-/// </summary>
 [System.Serializable]
 public class SliceData
 {

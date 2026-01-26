@@ -1,11 +1,5 @@
 using UnityEngine;
-using UnityEngine.SocialPlatforms.Impl;
 using UnityEngine.UI;
-
-/// <summary>
-/// Ana menü panel'i
-/// Play, Settings, Exit butonlarýný içerir
-/// </summary>
 public class MainMenuPanel : BasePanel
 {
     [Header("Buttons")]
@@ -18,7 +12,6 @@ public class MainMenuPanel : BasePanel
     {
         base.Initialize();
 
-        // Buton event'lerini baðla
         if (playButton != null)
             playButton.onClick.AddListener(OnPlayClicked);
 
@@ -31,7 +24,6 @@ public class MainMenuPanel : BasePanel
 
     private void OnDestroy()
     {
-        // Event'leri temizle
         if (playButton != null)
             playButton.onClick.RemoveListener(OnPlayClicked);
 
@@ -53,7 +45,6 @@ public class MainMenuPanel : BasePanel
     private void OnSettingsClicked()
     {
         Debug.Log("Settings button clicked");
-        // Settings panel aç (opsiyonel)
     }
 
     private void OnExitClicked()

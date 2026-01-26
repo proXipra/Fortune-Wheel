@@ -2,11 +2,6 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
-
-/// <summary>
-/// Ana oyun ekraný
-/// Zone bilgisi, wheel, rewards ve butonlarý içerir
-/// </summary>
 public class GameplayPanel : BasePanel
 {
     [Header("Zone Info")]
@@ -20,36 +15,26 @@ public class GameplayPanel : BasePanel
     [SerializeField] private RewardScrollView rewardScrollView;
 
     private Button spinButton;
-    //[SerializeField] private Button cashOutButton;
 
     #region Initialization
     public override void Initialize()
     {
         base.Initialize();
 
-        // Buton event'lerini baðla
         if (spinButton != null)
             spinButton.onClick.AddListener(OnSpinClicked);
 
-        //if (cashOutButton != null)
-        //    cashOutButton.onClick.AddListener(OnCashOutClicked);
-
-        // GameManager event'lerini dinle
         RegisterGameEvents();
 
-        // Scroll view'ý baþlat
         if (rewardScrollView != null)
             rewardScrollView.Initialize();
     }
 
     private void OnDisable()
     {
-        // Event'leri temizle
         if (spinButton != null)
             spinButton.onClick.RemoveListener(OnSpinClicked);
 
-        //if (cashOutButton != null)
-        //    cashOutButton.onClick.RemoveListener(OnCashOutClicked);
 
         UnregisterGameEvents();
     }
@@ -80,16 +65,11 @@ public class GameplayPanel : BasePanel
     #endregion
 
     #region UI Updates
-    /// <summary>
-    /// Zone bilgilerini günceller
-    /// </summary>
     private void UpdateZoneInfo(int zoneNumber, ZoneType zoneType)
     {
-        // Zone numarasý
         if (zoneNumberText != null)
             zoneNumberText.text = zoneNumber.ToString();
 
-        // Zone tipi
         if (zoneTypeText != null)
         {
             zoneTypeText.text = zoneType switch
@@ -100,7 +80,6 @@ public class GameplayPanel : BasePanel
                 _ => "UNKNOWN"
             };
 
-            // Renge göre renklendirme
             zoneTypeText.color = zoneType switch
             {
                 ZoneType.Normal => Color.red,
@@ -110,7 +89,6 @@ public class GameplayPanel : BasePanel
             };
         }
 
-        // Sonraki safe zone
         var settings = GameManager.Instance.GameSettings;
         if (nextSafeZoneText != null)
         {
@@ -118,7 +96,6 @@ public class GameplayPanel : BasePanel
             nextSafeZoneText.text = "Next Safe Zone: " + nextSafe.ToString();
         }
 
-        // Sonraki super zone
         if (nextSuperZoneText != null)
         {
             int nextSuper = settings.GetNextSuperZone(zoneNumber);
@@ -126,9 +103,6 @@ public class GameplayPanel : BasePanel
         }
     }
 
-    /// <summary>
-    /// Toplam ödül deðerini günceller
-    /// </summary>
     private void UpdateTotalReward()
     {
         if (totalRewardText != null)
@@ -137,10 +111,6 @@ public class GameplayPanel : BasePanel
             totalRewardText.text = total.ToString();
         }
     }
-
-    /// <summary>
-    /// Buton durumlarýný günceller
-    /// </summary>
     private void UpdateButtonStates(GameState state)
     {
         bool canSpin = state == GameState.WaitingForSpin;
@@ -148,9 +118,6 @@ public class GameplayPanel : BasePanel
 
         if (spinButton != null)
             spinButton.interactable = canSpin;
-
-        //if (cashOutButton != null)
-        //    cashOutButton.interactable = canCashOut;
     }
     #endregion
 
@@ -158,21 +125,17 @@ public class GameplayPanel : BasePanel
     private void OnRewardAdded(RewardDataSO reward)
     {
         Debug.Log($"{this} RewardAdded");
-        // Scroll view'a ekle
         if (rewardScrollView != null)
             rewardScrollView.AddReward(reward);
 
-        // Total'i güncelle
         UpdateTotalReward();
     }
 
     private void OnRewardsCleared()
     {
-        // Scroll view'ý temizle
         if (rewardScrollView != null)
             rewardScrollView.ClearRewards();
 
-        // Total'i güncelle
         UpdateTotalReward();
     }
 
@@ -188,10 +151,10 @@ public class GameplayPanel : BasePanel
         GameManager.Instance.RequestSpin();
     }
 
-    private void OnCashOutClicked()
-    {
-        GameManager.Instance.RequestCashOut();
-    }
+    //private void OnCashOutClicked()
+    //{
+    //    GameManager.Instance.RequestCashOut();
+    //}
     #endregion
 
     #region Overrides
@@ -199,7 +162,6 @@ public class GameplayPanel : BasePanel
     {
         base.OnShown();
 
-        // Panel açýldýðýnda güncel bilgileri göster
         var gm = GameManager.Instance;
         UpdateZoneInfo(gm.ZoneManager.CurrentZone, gm.ZoneManager.CurrentZoneType);
         UpdateTotalReward();
@@ -209,15 +171,11 @@ public class GameplayPanel : BasePanel
 
     private void OnValidate()
     {
-        // Tüm child'larý recursive olarak ara
         spinButton = FindButtonByName("ui_wheel_button_spin");
-        //leaveButton = FindButtonByName("ui_button_leave");
-        //restartButton = FindButtonByName("ui_button_restart");
     }
 
     private Button FindButtonByName(string buttonName)
     {
-        // GetComponentsInChildren tüm alt hierarchy'yi tarar
         Button[] allButtons = GetComponentsInChildren<Button>(true);
 
         foreach (Button btn in allButtons)

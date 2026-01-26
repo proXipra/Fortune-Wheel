@@ -2,10 +2,6 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-/// <summary>
-/// SOLID: Factory Pattern - Item oluþturma sorumluluðu
-/// PDF requirement: Separation of concerns
-/// </summary>
 public class RewardItemFactory
 {
     private readonly GameObject prefab;
@@ -30,9 +26,6 @@ public class RewardItemFactory
         return item;
     }
 
-    /// <summary>
-    /// Mevcut item'ý güncelle
-    /// </summary>
     public void UpdateRewardItem(GameObject item, int newTotalValue, RewardDataSO reward)
     {
         if (item == null)
@@ -41,7 +34,6 @@ public class RewardItemFactory
             return;
         }
 
-        // Sadece value'yu güncelle
         TextMeshProUGUI valueText = item.transform.Find("ui_text_reward_value")?.GetComponent<TextMeshProUGUI>();
         if (valueText != null)
         {
@@ -52,14 +44,10 @@ public class RewardItemFactory
         }
     }
 
-    /// <summary>
-    /// PDF requirement: Naming convention ui_elementtype_name_value
-    /// </summary>
     private void SetupRewardItem(GameObject item, int value, RewardDataSO reward)
     {
         Debug.Log($"SetupRewardItem: {reward.rewardName}, Value: {value}");
 
-        // Icon - PDF: ui_image_reward_icon
         Image iconImage = item.transform.Find("ui_image_reward_icon")?.GetComponent<Image>();
         if (iconImage != null && reward.icon != null)
         {
@@ -67,7 +55,6 @@ public class RewardItemFactory
             iconImage.SetNativeSize();
         }
 
-        // Value - PDF: ui_text_reward_value (changeable element)
         TextMeshProUGUI valueText = item.transform.Find("ui_text_reward_value")?.GetComponent<TextMeshProUGUI>();
         if (valueText != null)
         {

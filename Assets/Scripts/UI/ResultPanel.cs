@@ -3,11 +3,6 @@ using UnityEngine.UI;
 using TMPro;
 using DG.Tweening;
 
-
-/// <summary>
-/// Sonuç ekraný
-/// Kazandýn/Kaybettin mesajý ve butonlar
-/// </summary>
 public class ResultPanel : BasePanel
 {
     [Header("Result Display")]
@@ -28,14 +23,12 @@ public class ResultPanel : BasePanel
     {
         base.Initialize();
 
-        // Buton event'lerini baðla
         if (restartButton != null)
             restartButton.onClick.AddListener(OnRestartClicked);
 
         if (exitButton != null)
             exitButton.onClick.AddListener(OnMenuClicked);
 
-        // Baþlangýçta gizli
         HideImmediate();
     }
 
@@ -50,9 +43,6 @@ public class ResultPanel : BasePanel
     #endregion
 
     #region Show/Hide
-    /// <summary>
-    /// Sonuç panel'ini göster
-    /// </summary>
     public void Show(bool win, int value)
     {
         isWin = win;
@@ -70,15 +60,10 @@ public class ResultPanel : BasePanel
         tween.Kill();
         tween = transform.DOScale(1f, .5f);
     }
-
-    /// <summary>
-    /// Ekraný güncelle
-    /// </summary>
     private void UpdateDisplay()
     {
         if (isWin)
         {
-            // Kazandýn!
             if (resultTitleText != null)
             {
                 resultTitleText.text = "CONGRATULATIONS!";
@@ -96,7 +81,6 @@ public class ResultPanel : BasePanel
         }
         else
         {
-            // Kaybettin!
             if (resultTitleText != null)
             {
                 resultTitleText.text = "GAME OVER!";
@@ -131,16 +115,12 @@ public class ResultPanel : BasePanel
 
     private void OnValidate()
     {
-        // Tüm child'larý recursive olarak ara
         restartButton = FindButtonByName("ui_panel_result_restart_button");
         exitButton = FindButtonByName("ui_panel_result_exit_button");
-        //leaveButton = FindButtonByName("ui_button_leave");
-        //restartButton = FindButtonByName("ui_button_restart");
     }
 
     private Button FindButtonByName(string buttonName)
     {
-        // GetComponentsInChildren tüm alt hierarchy'yi tarar
         Button[] allButtons = GetComponentsInChildren<Button>(true);
 
         foreach (Button btn in allButtons)

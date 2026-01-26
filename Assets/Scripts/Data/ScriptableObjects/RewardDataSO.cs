@@ -37,10 +37,10 @@ public class RewardDataSO : ScriptableObject
     {
         return rarity switch
         {
-            Rarity.Common => new Color(0.7f, 0.7f, 0.7f), // Gray
-            Rarity.Rare => new Color(0.2f, 0.5f, 1f),    // Blue
-            Rarity.Epic => new Color(0.6f, 0.2f, 0.8f),  // Purple
-            Rarity.Legendary => new Color(1f, 0.8f, 0f), // Gold
+            Rarity.Common => new Color(0.7f, 0.7f, 0.7f), 
+            Rarity.Rare => new Color(0.2f, 0.5f, 1f),    
+            Rarity.Epic => new Color(0.6f, 0.2f, 0.8f),  
+            Rarity.Legendary => new Color(1f, 0.8f, 0f), 
             _ => Color.white
         };
     }

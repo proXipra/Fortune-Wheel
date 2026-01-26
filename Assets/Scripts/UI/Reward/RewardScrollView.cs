@@ -1,12 +1,6 @@
-﻿using UnityEngine;
-using UnityEngine.UI;
-using TMPro;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
+using UnityEngine;
 
-/// <summary>
-/// Toplanan ödülleri liste olarak gösterir
-/// SOLID: Single Responsibility - Sadece scroll view UI yönetimi
-/// </summary>
 public class RewardScrollView : MonoBehaviour
 {
     [Header("Prefab")]
@@ -18,7 +12,6 @@ public class RewardScrollView : MonoBehaviour
     [Header("Settings")]
     [SerializeField] private int maxVisibleItems = 10;
 
-    // Private
     private Dictionary<string, RewardItemData> rewardDictionary = new Dictionary<string, RewardItemData>();
     private RewardItemFactory itemFactory;
 
@@ -31,9 +24,6 @@ public class RewardScrollView : MonoBehaviour
     #endregion
 
     #region Reward Management
-    /// <summary>
-    /// Yeni ödül ekle veya mevcut olanı güncelle
-    /// </summary>
     public void AddReward(RewardDataSO reward)
     {
         Debug.Log($"AddReward called: {reward.rewardName}");
@@ -44,24 +34,19 @@ public class RewardScrollView : MonoBehaviour
             return;
         }
 
-        // Unique key oluştur (reward tipine göre)
         string key = GetRewardKey(reward);
 
-        // Zaten var mı kontrol et
         if (rewardDictionary.ContainsKey(key))
         {
-            // Varsa: Değeri güncelle
             RewardItemData existingData = rewardDictionary[key];
             existingData.totalValue += reward.value;
 
-            // UI'ı güncelle
             itemFactory.UpdateRewardItem(existingData.itemObject, existingData.totalValue, reward);
 
             Debug.Log($"Updated existing reward: {key}, New total: {existingData.totalValue}");
         }
         else
         {
-            // Yoksa: Yeni item oluştur
             GameObject item = itemFactory.CreateRewardItem(reward);
 
             if (item != null)
@@ -77,39 +62,25 @@ public class RewardScrollView : MonoBehaviour
 
                 Debug.Log($"Created new reward: {key}, Value: {reward.value}");
 
-                // Max item kontrolü
                 CheckMaxItems();
             }
         }
     }
 
-    /// <summary>
-    /// Ödül için unique key oluştur
-    /// Aynı tipteki ödüller birleştirilsin
-    /// </summary>
     private string GetRewardKey(RewardDataSO reward)
     {
-        // Sadece reward type'a göre birleştir
-        // Örnek: "Money" → Tüm paralar birleşir
-        //        "Gold" → Tüm altınlar birleşir
         return reward.rewardType.ToString();
 
-        // Alternatif: Hem type hem ID'ye göre
-        // return $"{reward.rewardType}_{reward.rewardID}";
     }
 
-    /// <summary>
-    /// Max item sayısını kontrol et
-    /// </summary>
     private void CheckMaxItems()
     {
         if (rewardDictionary.Count > maxVisibleItems)
         {
-            // En eski item'ı bul ve sil
             string oldestKey = null;
             foreach (var key in rewardDictionary.Keys)
             {
-                oldestKey = key; // İlk eleman en eski (insertion order)
+                oldestKey = key;
                 break;
             }
 
@@ -127,9 +98,6 @@ public class RewardScrollView : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// Tüm ödülleri temizle
-    /// </summary>
     public void ClearRewards()
     {
         foreach (var data in rewardDictionary.Values)

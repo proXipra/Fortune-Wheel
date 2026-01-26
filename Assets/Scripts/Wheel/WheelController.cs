@@ -1,26 +1,20 @@
-﻿using UnityEngine;
-using DG.Tweening;
-using System.Collections.Generic;
+﻿using DG.Tweening;
 using System;
-using Unity.Burst.CompilerServices;
+using System.Collections.Generic;
+using UnityEngine;
 using UnityEngine.UI;
 
-/// <summary>
-/// Wheel of Fortune çarkını kontrol eder
-/// WheelManager ile uyumlu event-based yapı
-/// </summary>
 public class WheelController : MonoBehaviour
 {
     [Header("Wheel Settings")]
     [SerializeField] private Transform wheelTransform;
     [SerializeField] private List<WheelSliceView> slices = new List<WheelSliceView>();
 
-    [Header("Visual Components")] // ← YENİ
-    [SerializeField] private Image wheelBackgroundImage;  // Çark arkaplan image
-    [SerializeField] private Image indicatorImage;        // İbre image
-    [SerializeField] private Image glowEffectImage;       // Glow efekti (opsiyonel)
+    [Header("Visual Components")] 
+    [SerializeField] private Image wheelBackgroundImage;  
+    [SerializeField] private Image indicatorImage;        
 
-    [Header("Visual Themes")] // ← YENİ
+    [Header("Visual Themes")] 
     [SerializeField] private WheelVisualThemeSO normalTheme;
     [SerializeField] private WheelVisualThemeSO safeTheme;
     [SerializeField] private WheelVisualThemeSO superTheme;
@@ -35,7 +29,6 @@ public class WheelController : MonoBehaviour
     [SerializeField] private float slice0CalibrationAngle = 0f;
     [SerializeField] private bool isClockwise = false;
 
-    // Events
     public event Action<int> OnSpinComplete;
 
     private bool isSpinning = false;
@@ -71,7 +64,6 @@ public class WheelController : MonoBehaviour
 
         SetupSlices();
 
-        // Visual temayı uygula ← YENİ
         ApplyVisualTheme(zoneData.zoneType);
 
         Debug.Log($"Wheel setup: {sliceCount} slices, Zone: {zoneData.zoneType}");
@@ -100,10 +92,7 @@ public class WheelController : MonoBehaviour
     }
     #endregion
 
-    #region Visual Theme System ← YENİ BÖLÜM
-    /// <summary>
-    /// Zone tipine göre visual temayı uygula
-    /// </summary>
+    #region Visual Theme System
     private void ApplyVisualTheme(ZoneType zoneType)
     {
         WheelVisualThemeSO theme = GetThemeForZone(zoneType);
@@ -114,7 +103,6 @@ public class WheelController : MonoBehaviour
             return;
         }
 
-        // Wheel arkaplanını güncelle
         if (wheelBackgroundImage != null)
         {
             if (theme.wheelSpinnerSprite != null)
@@ -123,7 +111,6 @@ public class WheelController : MonoBehaviour
             }
         }
 
-        // İbreyi güncelle
         if (indicatorImage != null)
         {
             if (theme.indicatorSprite != null)
@@ -135,9 +122,6 @@ public class WheelController : MonoBehaviour
         Debug.Log($"Applied visual theme: {zoneType}");
     }
 
-    /// <summary>
-    /// Zone tipine göre temayı döndür
-    /// </summary>
     private WheelVisualThemeSO GetThemeForZone(ZoneType zoneType)
     {
         return zoneType switch
@@ -151,7 +135,6 @@ public class WheelController : MonoBehaviour
     #endregion
 
     #region Spin Logic
-    // ... Mevcut spin kodun aynen kalacak ...
     public void Spin()
     {
         if (isSpinning)
@@ -395,15 +378,12 @@ public class WheelController : MonoBehaviour
         Vector3 center = wheelTransform.position;
         float radius = 100f;
 
-        // Mevcut rotasyonu göster
         float currentRotation = Application.isPlaying ? wheelTransform.eulerAngles.z : 0f;
 
-        // Her slice için çizgi çek
         if (sliceCount > 0)
         {
             for (int i = 0; i < sliceCount; i++)
             {
-                // Slice sınırları
                 float boundaryAngle = (i * anglePerSlice);
                 if (!isClockwise) boundaryAngle = -boundaryAngle;
                 boundaryAngle += slice0CalibrationAngle + currentRotation;
@@ -414,7 +394,6 @@ public class WheelController : MonoBehaviour
                 Gizmos.color = new Color(1f, 1f, 0f, 0.5f);
                 Gizmos.DrawLine(center, center + dir * radius);
 
-                // Slice merkezi
                 float centerAngle = boundaryAngle + (anglePerSlice / 2f);
                 if (!isClockwise) centerAngle = boundaryAngle - (anglePerSlice / 2f);
 
@@ -425,7 +404,6 @@ public class WheelController : MonoBehaviour
                 Gizmos.DrawLine(center, center + centerDir * (radius * 0.8f));
                 Gizmos.DrawSphere(center + centerDir * (radius * 0.8f), 0.1f);
 
-                // Index numarası (sadece ilk 3 slice)
                 if (i < 3)
                 {
 #if UNITY_EDITOR
@@ -435,9 +413,8 @@ public class WheelController : MonoBehaviour
             }
         }
 
-        // İbre pozisyonunu göster (yukarı - kırmızı ok)
         Gizmos.color = Color.red;
-        Vector3 needleDir = new Vector3(0, 1, 0); // Yukarı yön
+        Vector3 needleDir = new Vector3(0, 1, 0);
         Gizmos.DrawLine(center, center + needleDir * (radius * 1.2f));
         Gizmos.DrawSphere(center + needleDir * (radius * 1.2f), 0.15f);
     }

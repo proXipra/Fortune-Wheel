@@ -1,8 +1,5 @@
 using UnityEngine;
 
-/// <summary>
-/// Global oyun ayarlarýný tutan ScriptableObject
-/// </summary>
 [CreateAssetMenu(fileName = "GameSettings", menuName = "Wheel Of Fortune/Game Settings")]
 public class GameSettingsSO : ScriptableObject
 {
@@ -60,9 +57,6 @@ public class GameSettingsSO : ScriptableObject
     [Range(0f, 1f)]
     public float masterVolume = 1f;
 
-    /// <summary>
-    /// Zone'un tipini hesaplar
-    /// </summary>
     public ZoneType GetZoneType(int zoneNumber)
     {
         if (zoneNumber % superZoneInterval == 0)
@@ -73,9 +67,6 @@ public class GameSettingsSO : ScriptableObject
             return ZoneType.Normal;
     }
 
-    /// <summary>
-    /// Bir sonraki safe zone'u hesaplar
-    /// </summary>
     public int GetNextSafeZone(int currentZone)
     {
         int remainder = currentZone % safeZoneInterval;
@@ -85,9 +76,6 @@ public class GameSettingsSO : ScriptableObject
             return currentZone + (safeZoneInterval - remainder);
     }
 
-    /// <summary>
-    /// Bir sonraki super zone'u hesaplar
-    /// </summary>
     public int GetNextSuperZone(int currentZone)
     {
         int remainder = currentZone % superZoneInterval;
@@ -99,7 +87,6 @@ public class GameSettingsSO : ScriptableObject
 
     private void OnValidate()
     {
-        // Super zone interval, safe zone interval'in katý olmalý
         if (superZoneInterval % safeZoneInterval != 0)
         {
             Debug.LogWarning("Super zone interval should be a multiple of safe zone interval for better game design!");

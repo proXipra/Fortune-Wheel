@@ -1,8 +1,5 @@
 using UnityEngine;
 
-/// <summary>
-/// Zone tipine göre wheel görsel temasý
-/// </summary>
 [CreateAssetMenu(fileName = "WheelVisualTheme", menuName = "Wheel Of Fortune/Wheel Visual Theme")]
 public class WheelVisualThemeSO : ScriptableObject
 {
