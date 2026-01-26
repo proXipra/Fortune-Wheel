@@ -64,6 +64,7 @@ public class RewardItemFactory
         if (iconImage != null && reward.icon != null)
         {
             iconImage.sprite = reward.icon;
+            iconImage.SetNativeSize();
         }
 
         // Value - PDF: ui_text_reward_value (changeable element)

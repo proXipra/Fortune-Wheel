@@ -42,7 +42,7 @@ public class GameplayPanel : BasePanel
             rewardScrollView.Initialize();
     }
 
-    private void OnDestroy()
+    private void OnDisable()
     {
         // Event'leri temizle
         if (spinButton != null)

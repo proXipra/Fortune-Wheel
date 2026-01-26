@@ -2,25 +2,19 @@ using UnityEngine;
 using System;
 using System.Collections.Generic;
 
-/// <summary>
-/// Ödül yönetiminden sorumlu manager
-/// SOLID: Single Responsibility - Sadece reward iþlemlerini yönetir
-/// </summary>
 public class RewardManager : MonoBehaviour
 {
-    // Events
     public event Action<RewardDataSO> OnRewardAdded;
     public event Action OnRewardsCleared;
     public event Action<List<RewardDataSO>, int> OnCashOut;
 
-    // Private fields
     private List<RewardDataSO> collectedRewards = new List<RewardDataSO>();
     private int totalRewardValue = 0;
 
     #region Properties
     public int TotalRewardValue => totalRewardValue;
     public int RewardCount => collectedRewards.Count;
-    public List<RewardDataSO> CollectedRewards => new List<RewardDataSO>(collectedRewards); // Copy döndür
+    public List<RewardDataSO> CollectedRewards => new List<RewardDataSO>(collectedRewards); 
     #endregion
 
     #region Initialization
@@ -33,9 +27,6 @@ public class RewardManager : MonoBehaviour
     #endregion
 
     #region Reward Operations
-    /// <summary>
-    /// Yeni ödül ekler
-    /// </summary>
     public void AddReward(RewardDataSO reward)
     {
         if (reward == null)
@@ -51,9 +42,6 @@ public class RewardManager : MonoBehaviour
         Debug.Log($"Reward added: {reward.rewardName} (+{reward.value}). Total: {totalRewardValue}");
     }
 
-    /// <summary>
-    /// Tüm ödülleri temizler (bomba durumu)
-    /// </summary>
     public void ClearRewards()
     {
         int lostValue = totalRewardValue;
@@ -64,9 +52,6 @@ public class RewardManager : MonoBehaviour
         Debug.Log($"All rewards cleared! Lost value: {lostValue}");
     }
 
-    /// <summary>
-    /// Cash out iþlemi - ödülleri topla ve temizle
-    /// </summary>
     public void CashOut()
     {
         if (!HasRewards())
@@ -75,48 +60,34 @@ public class RewardManager : MonoBehaviour
             return;
         }
 
-        // Event'i fýrlat (UI güncellemesi için)
         OnCashOut?.Invoke(new List<RewardDataSO>(collectedRewards), totalRewardValue);
 
-        // Ýstatistikleri kaydet (opsiyonel)
         SaveCashOutStats();
 
         Debug.Log($"Cashed out {collectedRewards.Count} rewards with total value: {totalRewardValue}");
 
-        // Ödülleri temizle
         collectedRewards.Clear();
         totalRewardValue = 0;
     }
     #endregion
 
     #region Queries
-    /// <summary>
-    /// Ödül var mý kontrol eder
-    /// </summary>
     public bool HasRewards()
     {
         return collectedRewards.Count > 0;
     }
 
-    /// <summary>
-    /// Belirli tipte ödül var mý kontrol eder
-    /// </summary>
     public bool HasRewardType(RewardType type)
     {
         return collectedRewards.Exists(r => r.rewardType == type);
     }
 
-    /// <summary>
-    /// Belirli tipte ödül sayýsýný döndürür
-    /// </summary>
+
     public int GetRewardCountByType(RewardType type)
     {
         return collectedRewards.FindAll(r => r.rewardType == type).Count;
     }
 
-    /// <summary>
-    /// Belirli tipte ödül deðer toplamýný döndürür
-    /// </summary>
     public int GetRewardValueByType(RewardType type)
     {
         int total = 0;
@@ -128,9 +99,6 @@ public class RewardManager : MonoBehaviour
         return total;
     }
 
-    /// <summary>
-    /// Son eklenen ödülü döndürür
-    /// </summary>
     public RewardDataSO GetLastReward()
     {
         if (collectedRewards.Count == 0)
@@ -143,8 +111,6 @@ public class RewardManager : MonoBehaviour
     #region Statistics (Optional)
     private void SaveCashOutStats()
     {
-        // PlayerPrefs veya baþka bir sistem kullanarak istatistikleri kaydet
-        // Örnek: Total earned, best cash out, etc.
         int totalEarned = PlayerPrefs.GetInt("TotalEarned", 0);
         PlayerPrefs.SetInt("TotalEarned", totalEarned + totalRewardValue);
 
@@ -162,8 +128,6 @@ public class RewardManager : MonoBehaviour
     [ContextMenu("Test Add Random Reward")]
     private void TestAddRandomReward()
     {
-        // Test için dummy reward oluþtur
-        // Gerçek kullanýmda ScriptableObject kullanýlýr
         Debug.Log("Add a RewardDataSO from inspector to test");
     }
 

@@ -43,13 +43,11 @@ public class GameManager : MonoBehaviour
     [Header("Settings")]
     [SerializeField] private GameSettingsSO gameSettings;
 
-    // Events
     public event Action<GameState> OnGameStateChanged;
     public event Action OnGameStarted;
     public event Action OnGameOver;
     public event Action<int> OnGameWon;
 
-    // Private fields
     private GameState currentState = GameState.MainMenu;
 
     #region Properties
@@ -70,19 +68,15 @@ public class GameManager : MonoBehaviour
     {
         Debug.Log("=== Game Initialization Started ===");
 
-        // Manager'larý kontrol et
         ValidateManagers();
 
-        // Manager'larý initialize et
         zoneManager?.Initialize();
         rewardManager?.Initialize();
         wheelManager?.Initialize();
         uiManager?.Initialize();
 
-        // Event listener'larý kaydet
         RegisterEventListeners();
 
-        // Ana menüye geç
         ChangeState(GameState.MainMenu);
 
         Debug.Log("=== Game Initialization Completed ===");
@@ -105,7 +99,6 @@ public class GameManager : MonoBehaviour
 
     private void RegisterEventListeners()
     {
-        // Zone Manager Events
         if (zoneManager != null)
         {
             zoneManager.OnZoneChanged += HandleZoneChanged;
@@ -113,7 +106,6 @@ public class GameManager : MonoBehaviour
             zoneManager.OnSuperZoneReached += HandleSuperZoneReached;
         }
 
-        // Wheel Manager Events
         if (wheelManager != null)
         {
             wheelManager.OnSpinStarted += HandleSpinStarted;
@@ -121,7 +113,6 @@ public class GameManager : MonoBehaviour
             wheelManager.OnBombHit += HandleBombHit;
         }
 
-        // Reward Manager Events
         if (rewardManager != null)
         {
             rewardManager.OnRewardAdded += HandleRewardAdded;
@@ -161,29 +152,20 @@ public class GameManager : MonoBehaviour
     #endregion
 
     #region Game Flow
-    /// <summary>
-    /// Oyunu baþlatýr
-    /// </summary>
     public void StartGame()
     {
         Debug.Log("Starting new game...");
 
-        // Reset managers
         zoneManager.ResetToStart();
         rewardManager.Initialize();
 
-        // Ýlk zone için wheel'i ayarla
         PrepareCurrentZone();
 
-        // Oyun durumunu güncelle
         ChangeState(GameState.WaitingForSpin);
 
         OnGameStarted?.Invoke();
     }
 
-    /// <summary>
-    /// Mevcut zone için wheel'i hazýrlar
-    /// </summary>
     private void PrepareCurrentZone()
     {
         ZoneDataSO currentZoneData = zoneManager.GetCurrentZoneData();
@@ -199,9 +181,6 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// Oyun durumunu deðiþtirir
-    /// </summary>
     private void ChangeState(GameState newState)
     {
         if (currentState == newState) return;
@@ -212,26 +191,17 @@ public class GameManager : MonoBehaviour
         Debug.Log($"Game State Changed: {newState}");
     }
 
-    /// <summary>
-    /// Oyunu bitirir (Cash Out)
-    /// </summary>
     public void EndGame()
     {
         ChangeState(GameState.CashingOut);
         rewardManager.CashOut();
     }
 
-    /// <summary>
-    /// Oyunu yeniden baþlatýr
-    /// </summary>
     public void RestartGame()
     {
         StartGame();
     }
 
-    /// <summary>
-    /// Ana menüye döner
-    /// </summary>
     public void ReturnToMainMenu()
     {
         ChangeState(GameState.MainMenu);
@@ -239,9 +209,6 @@ public class GameManager : MonoBehaviour
     #endregion
 
     #region Player Actions
-    /// <summary>
-    /// Spin butonuna basýldýðýnda
-    /// </summary>
     public void RequestSpin()
     {
         if (currentState != GameState.WaitingForSpin)
@@ -259,12 +226,8 @@ public class GameManager : MonoBehaviour
         wheelManager.SpinWheel();
     }
 
-    /// <summary>
-    /// Cash out butonuna basýldýðýnda
-    /// </summary>
     public void RequestCashOut()
     {
-        // Sadece güvenli zone'larda veya idle durumda cash out yapýlabilir
         if (currentState != GameState.WaitingForSpin)
         {
             Debug.LogWarning("Cannot cash out while spinning!");
@@ -277,7 +240,6 @@ public class GameManager : MonoBehaviour
             return;
         }
 
-        // Güvenli zone kontrolü
         if (!zoneManager.IsSafeZone() && zoneManager.CurrentZone != 1)
         {
             Debug.LogWarning("Can only cash out in safe zones!");
@@ -298,13 +260,11 @@ public class GameManager : MonoBehaviour
     private void HandleSafeZoneReached(int zoneNumber)
     {
         Debug.Log($"Safe Zone Reached: {zoneNumber}");
-        // UI güncelleme, özel efektler vb.
     }
 
     private void HandleSuperZoneReached(int zoneNumber)
     {
         Debug.Log($"Super Zone Reached: {zoneNumber}");
-        // Özel animasyon, sesler vb.
     }
 
     private void HandleSpinStarted()
@@ -318,17 +278,14 @@ public class GameManager : MonoBehaviour
 
         if (sliceData.isBomb)
         {
-            // Bomba durumu WheelManager'dan gelecek
             return;
         }
 
-        // Ödül ekle
         if (sliceData.reward != null)
         {
             rewardManager.AddReward(sliceData.reward);
         }
 
-        // Sonuç gösteriminden sonra bir sonraki zone'a geç
         Invoke(nameof(AdvanceToNextZone), gameSettings.resultDisplayDuration);
     }
 
@@ -357,7 +314,6 @@ public class GameManager : MonoBehaviour
         Debug.Log($"Cash Out: {rewards.Count} rewards, Total Value: {totalValue}");
         OnGameWon?.Invoke(totalValue);
 
-        // Ana menüye dön
         Invoke(nameof(ReturnToMainMenu), 2f);
     }
 
@@ -369,9 +325,6 @@ public class GameManager : MonoBehaviour
     #endregion
 
     #region Public Utilities
-    /// <summary>
-    /// Oyun durabilir mi kontrol eder (güvenli zone'da mý?)
-    /// </summary>
     public bool CanCashOut()
     {
         return currentState == GameState.WaitingForSpin &&
@@ -379,9 +332,6 @@ public class GameManager : MonoBehaviour
                 rewardManager.HasRewards();
     }
 
-    /// <summary>
-    /// Oyun devam edebilir mi kontrol eder
-    /// </summary>
     public bool CanSpin()
     {
         return currentState == GameState.WaitingForSpin && wheelManager.CanSpin;
@@ -401,10 +351,5 @@ public class GameManager : MonoBehaviour
         RequestSpin();
     }
 
-    [ContextMenu("Debug - Request Cash Out")]
-    private void DebugRequestCashOut()
-    {
-        RequestCashOut();
-    }
     #endregion
 }
