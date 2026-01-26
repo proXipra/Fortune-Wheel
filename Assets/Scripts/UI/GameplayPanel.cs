@@ -14,7 +14,7 @@ public class GameplayPanel : BasePanel
     [SerializeField] private TextMeshProUGUI totalRewardText;
     [SerializeField] private RewardScrollView rewardScrollView;
 
-    private Button spinButton;
+    [SerializeField] private Button spinButton;
 
     #region Initialization
     public override void Initialize()

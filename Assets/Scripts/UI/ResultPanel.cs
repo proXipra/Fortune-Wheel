@@ -11,8 +11,8 @@ public class ResultPanel : BasePanel
     [SerializeField] private GameObject winVisuals;
     [SerializeField] private GameObject loseVisuals;
 
-    private Button restartButton;
-    private Button exitButton;
+    [SerializeField] private Button restartButton;
+    [SerializeField] private Button exitButton;
 
     private bool isWin;
     private int totalValue;
